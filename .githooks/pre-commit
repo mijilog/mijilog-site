@@ -1,0 +1,7 @@
+#!/bin/sh
+# ステージした記事(content/ の下)に公開前の検査を走らせる。止める項目があればコミットしない。
+# 有効にする: git config core.hooksPath .githooks
+# Python の場所を変えるときは環境変数 PYTHON で渡す。
+py="${PYTHON:-python}"
+command -v "$py" >/dev/null 2>&1 || py=python3
+exec "$py" tools/precommit.py

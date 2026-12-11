@@ -1,0 +1,30 @@
+baseURL = "https://mijilog.pages.dev/"
+locale = "ja"
+defaultContentLanguage = "ja"
+title = "ミジログ"
+timeZone = "Asia/Tokyo"
+enableRobotsTXT = true
+disableHugoGeneratorInject = true
+hasCJKLanguage = true
+summaryLength = 80
+
+[params]
+  author = "ミジログ"
+  description = "平日は勤め人、週末は AI の検品係。試して、外して、また試す。AI と作って踏んだ轍(わだち)を書き残しています。"
+
+[outputs]
+  home = ["HTML", "RSS"]
+  section = ["HTML", "RSS"]
+
+[sitemap]
+  changeFreq = "weekly"
+
+[markup]
+  [markup.tableOfContents]
+    startLevel = 2
+    endLevel = 3
+  [markup.goldmark.renderer]
+    unsafe = false
+
+[permalinks]
+  posts = "/posts/:contentbasename/"  # 記事のフォルダ名が URL になる

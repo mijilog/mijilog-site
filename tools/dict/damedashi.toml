@@ -1,0 +1,230 @@
+# ダメ出し辞書。check_post.py が読む。
+# level: block(止める)/ warn(注意)。pattern は文字どおりの一致(regex = true なら正規表現)。
+# 本人のダメ出しが出るたびに [[rule]] を足す。
+
+# ---- 文体(AI 臭い言い回し) ----
+[[rule]]
+pattern = "いかがでしたか"
+level = "block"
+why = "AI 臭い締め"
+fix = "消す。最後は事実か次の予定で終える"
+
+[[rule]]
+pattern = "いかがでしょうか"
+level = "warn"
+why = "AI 臭い問いかけ"
+fix = "消す。言いたいことを言い切る"
+
+[[rule]]
+pattern = "してみてはいかがでしょうか"
+level = "warn"
+why = "AI 臭い勧め"
+fix = "自分が何をしたかを書く"
+
+[[rule]]
+pattern = "ではないでしょうか"
+level = "warn"
+why = "ぼかした断定"
+fix = "言い切るか、根拠を書く"
+
+[[rule]]
+pattern = "と言えるでしょう"
+level = "warn"
+why = "ぼかした断定"
+fix = "言い切るか、根拠を書く"
+
+[[rule]]
+pattern = "でしょう"
+level = "warn"
+why = "推量の文末が続くと AI 臭い"
+fix = "分かっていることは言い切る。推測なら推測と書く"
+
+[[rule]]
+pattern = "結論から言うと"
+level = "warn"
+why = "AI 臭い前置き"
+fix = "前置きを消して結論を書く"
+
+[[rule]]
+pattern = "することが重要です"
+level = "warn"
+why = "中身の無い一般論"
+fix = "自分が何をして、どうなったかを書く"
+
+[[rule]]
+pattern = "について解説します"
+level = "warn"
+why = "AI 臭い導入"
+fix = "消す。いきなり中身から書く"
+
+[[rule]]
+pattern = "をご紹介します"
+level = "warn"
+why = "AI 臭い導入"
+fix = "消す。いきなり中身から書く"
+
+[[rule]]
+pattern = "まとめると"
+level = "warn"
+why = "AI 臭い締め"
+fix = "消す。表か箇条書きで見せる"
+
+[[rule]]
+pattern = "本記事では"
+level = "warn"
+why = "AI 臭い導入"
+fix = "消す"
+
+# ---- 身元: 仕事を思わせる語(止める) ----
+[[rule]]
+pattern = "年度末"
+level = "block"
+why = "職業が推測される(年度末の繁忙)"
+fix = "「忙しい時期」などにぼかすか消す"
+
+[[rule]]
+pattern = "異動"
+level = "block"
+why = "職業が推測される(人事異動)"
+fix = "消す"
+
+[[rule]]
+pattern = "転勤"
+level = "block"
+why = "職業が推測される"
+fix = "消す"
+
+[[rule]]
+pattern = "官舎"
+level = "block"
+why = "職業が推測される"
+fix = "消す"
+
+[[rule]]
+pattern = "共済"
+level = "block"
+why = "職業が推測される"
+fix = "消す"
+
+[[rule]]
+pattern = "ボーナス日"
+level = "block"
+why = "職業が推測される(支給日)"
+fix = "消す"
+
+[[rule]]
+pattern = "支給日"
+level = "block"
+why = "職業が推測される"
+fix = "消す"
+
+[[rule]]
+pattern = "定時"
+level = "block"
+why = "勤務の様子が分かる"
+fix = "消す"
+
+[[rule]]
+pattern = "残業"
+level = "block"
+why = "勤務の様子が分かる"
+fix = "消す"
+
+[[rule]]
+pattern = "職場"
+level = "block"
+why = "勤務の様子が分かる"
+fix = "消す"
+
+[[rule]]
+pattern = "上司"
+level = "block"
+why = "勤務の様子が分かる"
+fix = "消す"
+
+[[rule]]
+pattern = "出勤"
+level = "block"
+why = "勤務の様子が分かる"
+fix = "消す"
+
+[[rule]]
+pattern = "通勤"
+level = "block"
+why = "勤務地や通勤の様子が分かる"
+fix = "消す"
+
+[[rule]]
+pattern = "年収"
+level = "block"
+why = "年収・給与の額は職業の推測につながる"
+fix = "消す"
+
+[[rule]]
+pattern = "給与"
+level = "block"
+why = "年収・給与の額は職業の推測につながる"
+fix = "消す"
+
+[[rule]]
+pattern = "会社員"
+level = "block"
+why = "職業を偽らない(親の計画 §4-3)"
+fix = "「勤め人」「本業あり」と書く"
+
+# ---- 文体(淡々と書く。2026-12-10 追加) ----
+[[rule]]
+pattern = "最強"
+level = "block"
+why = "盛った言葉。淡々と試す書きぶりに合わない"
+fix = "比べた数字で書く"
+
+[[rule]]
+pattern = "爆速"
+level = "block"
+why = "盛った言葉"
+fix = "何秒が何秒になったかを書く"
+
+[[rule]]
+pattern = "神(?:ツール|アプデ|機能|コスパ|ゲー|対応|回|ガジェット)"
+regex = true
+level = "block"
+why = "盛った言葉"
+fix = "何が良かったかを事実で書く"
+
+[[rule]]
+pattern = "衝撃の"
+level = "warn"
+why = "盛った言葉"
+fix = "事実を書く。物理的な衝撃の話なら残してよい"
+
+[[rule]]
+pattern = "!"
+level = "warn"
+why = "感嘆符(全角も含む)。淡々と書く"
+fix = "句点にする。コードの中なら無視してよい"
+
+[[rule]]
+pattern = "なんと(?!か|なく|も|いう|言)"
+regex = true
+level = "warn"
+why = "驚きの演出"
+fix = "消す"
+
+[[rule]]
+pattern = "驚きの"
+level = "warn"
+why = "驚きの演出"
+fix = "消す"
+
+[[rule]]
+pattern = "残念ながら"
+level = "warn"
+why = "結果に色を付けている。外れも当たりと同じ温度で書く"
+fix = "消して結果だけ書く"
+
+[[rule]]
+pattern = "嬉しいことに"
+level = "warn"
+why = "結果に色を付けている"
+fix = "消して結果だけ書く"

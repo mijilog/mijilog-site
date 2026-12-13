@@ -68,13 +68,13 @@ needs_hugo = pytest.mark.skipif(shutil.which("hugo") is None, reason="hugo が�
 @needs_hugo
 def test_post_without_image_uses_default(tmp_path):
     h = head(build(tmp_path) / "posts" / "no-image" / "index.html")
-    assert meta(h, "property", "og:image") == [BASE + "og-default.jpg"]
-    assert meta(h, "name", "twitter:image") == [BASE + "og-default.jpg"]
+    assert meta(h, "property", "og:image") == [BASE + "og-site.jpg"]
+    assert meta(h, "name", "twitter:image") == [BASE + "og-site.jpg"]
     assert meta(h, "name", "twitter:card") == ["summary_large_image"]
     assert meta(h, "property", "og:image:width") == ["1200"]
     assert meta(h, "property", "og:image:height") == ["630"]
     assert meta(h, "name", "twitter:title") == ["画像なし | ミジログ"]
-    assert '"image":"https://mijilog.pages.dev/og-default.jpg"' in h
+    assert '"image":"https://mijilog.pages.dev/og-site.jpg"' in h
     assert '"inLanguage":"ja"' in h
     assert "twitter:site" not in h
 
@@ -93,7 +93,7 @@ def test_post_with_image_uses_its_own(tmp_path):
 @needs_hugo
 def test_home_has_card(tmp_path):
     h = head(build(tmp_path) / "index.html")
-    assert meta(h, "property", "og:image") == [BASE + "og-default.jpg"]
+    assert meta(h, "property", "og:image") == [BASE + "og-site.jpg"]
     assert meta(h, "name", "twitter:card") == ["summary_large_image"]
 
 

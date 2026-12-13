@@ -1,5 +1,5 @@
 {{- /* OGP 画像の絶対 URL。front matter の image(記事フォルダの中のファイル名)があればそれ、無ければ既定の画像 */ -}}
-{{- $url := "og-default.jpg" | absURL -}}
+{{- $url := "og-site.jpg" | absURL -}}
 {{- with .Params.image -}}
   {{- with $.Resources.GetMatch . -}}{{- $url = .Permalink -}}{{- else -}}{{- errorf "image %q が記事フォルダに無い: %s" . $.File.Path -}}{{- end -}}
 {{- end -}}

@@ -1,4 +1,4 @@
-"""サイト既定の OGP 画像 static/og-default.jpg(1200x630、JPEG)を作る。
+"""サイト既定の OGP 画像 static/og-site.jpg(1200x630、JPEG)を作る。
 
 白地に「ミジログ」と説明文 1 行(hugo.toml の params.description の前半)。
 フォントは Windows の游ゴシック、無ければメイリオ。
@@ -15,7 +15,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT / "static" / "og-default.jpg"
+OUT = ROOT / "static" / "og-site.jpg"
 W, H = 1200, 630
 FONTS_BOLD = [r"C:\Windows\Fonts\YuGothB.ttc", r"C:\Windows\Fonts\meiryob.ttc"]
 FONTS_REG = [r"C:\Windows\Fonts\YuGothM.ttc", r"C:\Windows\Fonts\meiryo.ttc"]

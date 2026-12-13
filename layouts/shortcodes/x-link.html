@@ -1,0 +1,2 @@
+{{- /* hugo.toml の params.x_url があれば X へのリンク、空なら文言だけ */ -}}
+{{- with site.Params.x_url -}}<a href="{{ . }}" rel="me">X(旧 Twitter)</a>{{- else -}}X(旧 Twitter){{- end -}}

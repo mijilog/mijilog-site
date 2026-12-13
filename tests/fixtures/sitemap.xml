@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url><loc>https://mijilog.pages.dev/</loc></url>
+  <url><loc>https://mijilog.pages.dev/posts/a/</loc><lastmod>2026-12-12T21:00:00+09:00</lastmod></url>
+  <url><loc>https://mijilog.pages.dev/posts/b/</loc></url>
+  <url><loc>https://mijilog.pages.dev/privacy/</loc></url>
+  <url><loc>https://mijilog.pages.dev/tags/%E8%B2%B7%E3%81%A3%E3%81%9F%E3%82%82%E3%81%AE/</loc></url>
+  <url><loc>https://other.example.com/posts/x/</loc></url>
+</urlset>

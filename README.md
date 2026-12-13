@@ -77,6 +77,7 @@ git config core.hooksPath .githooks
 2. GitHub に push して PR を作る(ブラウザで作る。`gh` は使わない。別のアカウントでログインしているため)
 3. Cloudflare Pages が PR ごとにプレビューの URL を出す → 読む
 4. マージで本番に出る。**マージは本人だけ**
+5. 本番に出たのを確かめてから `python tools/indexnow.py` で Bing などに知らせる(`--dry-run` で送らずに一覧だけ。自動では回さない。鍵は `static/<鍵>.txt` で、仕様上公開されるもの)
 
 ### Cloudflare Pages の設定(ミジログ用のブラウザで行う)
 

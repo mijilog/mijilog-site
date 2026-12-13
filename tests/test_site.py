@@ -188,3 +188,27 @@ def test_indexnow_key_file_matches_its_name():
     keys = [p for p in (ROOT / "static").glob("*.txt") if re.fullmatch(r"[A-Za-z0-9]{32}", p.stem)]
     assert len(keys) == 1
     assert keys[0].read_text(encoding="utf-8") == keys[0].stem
+
+
+def test_indexnow_sitemap_fetch_sends_user_agent(monkeypatch):
+    # Cloudflare は Python の既定の User-Agent を 403 で弾く(2026-12-13 の公開で起きた)
+    mod = load_indexnow()
+    seen = {}
+
+    class Resp:
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *a):
+            return False
+
+        def read(self):
+            return b"<urlset/>"
+
+    def fake_urlopen(req, timeout=None):
+        seen["ua"] = req.get_header("User-agent")
+        return Resp()
+
+    monkeypatch.setattr(mod.urllib.request, "urlopen", fake_urlopen)
+    assert mod.read_sitemap("https://example.com/sitemap.xml") == b"<urlset/>"
+    assert seen["ua"] and "Python-urllib" not in seen["ua"]

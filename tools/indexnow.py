@@ -27,6 +27,7 @@ ROOT = Path(__file__).resolve().parent.parent
 ENDPOINT = "https://api.indexnow.org/indexnow"
 NS = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
 KEY_RE = re.compile(r"^[A-Za-z0-9]{32}$")
+USER_AGENT = "Mozilla/5.0 (compatible; mijilog-indexnow/1.0)"
 
 
 def base_url() -> str:
@@ -48,7 +49,9 @@ def parse_sitemap(xml: bytes) -> list[str]:
 
 def read_sitemap(src: str) -> bytes:
     if src.startswith(("http://", "https://")):
-        with urllib.request.urlopen(src, timeout=30) as r:
+        # Cloudflare は Python の既定の User-Agent(Python-urllib)を 403 で弾く(2026-12-13)
+        req = urllib.request.Request(src, headers={"User-Agent": USER_AGENT})
+        with urllib.request.urlopen(req, timeout=30) as r:
             return r.read()
     return Path(src).read_bytes()
 
